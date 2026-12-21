@@ -13,10 +13,9 @@ a{color:inherit;text-decoration:none}
 .header{
   position:sticky;top:0;z-index:10;
   display:flex;justify-content:space-between;align-items:center;
-  padding:18px 8%;background:var(--bg);border-bottom:1px solid var(--line)
+  padding:12px 8%;background:var(--bg);border-bottom:1px solid var(--line)
 }
-.logo{font-weight:700;font-size:1.2rem}
-.logo span,.accent{color:var(--accent)}
+.accent{color:var(--accent)}
 nav a{margin-left:28px;color:var(--muted);transition:.2s}
 nav a:hover{color:var(--accent)}
 .menu-btn{display:none;background:none;border:0;color:var(--fg);font-size:1.6rem;cursor:pointer}
@@ -69,9 +68,8 @@ h2{font-size:clamp(1.3rem,3.5vw,2rem);font-weight:500;color:var(--muted)}
 .chips li{border:1px solid var(--line);padding:4px 14px;border-radius:999px;font-size:.85rem}
 
 /* ---------- Habilidades: logos ligadas ao globo ---------- */
-.hub{--s:1;position:relative;max-width:860px;margin:24px auto 0;padding:20px;overflow:hidden;
-  height:calc(520px * var(--s) + 42px);border-radius:24px;border:1px solid rgba(167,139,250,.18);
-  background:radial-gradient(ellipse at 50% 100%,#1c0d3f,#0d0720 70%)}
+.hub{--s:1;position:relative;max-width:860px;margin:24px auto 40px;padding:20px;overflow-x:clip;
+  height:calc(520px * var(--s) + 42px)}
 .stage{position:relative;left:50%;margin-left:-360px;width:720px;height:520px;
   transform-origin:top center;transform:scale(var(--s))}
 .stage::before{content:"";position:absolute;left:0;top:260px;width:720px;height:280px;
@@ -96,7 +94,6 @@ h2{font-size:clamp(1.3rem,3.5vw,2rem);font-weight:500;color:var(--muted)}
   border-radius:50%;overflow:hidden;
   background:radial-gradient(circle at 50% 38%,#b9a3ff,#7c3aed 48%,#35167a 100%);
   box-shadow:0 0 50px 8px rgba(124,58,237,.6),0 0 150px 40px rgba(124,58,237,.28)}
-.globe::after{content:none}
 .tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateZ(var(--rot,0deg)) rotateX(var(--tilt))}
 .ring{position:absolute;top:50%;left:50%;width:var(--size);height:var(--size);
   margin:calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
@@ -130,11 +127,12 @@ footer{
   text-align:center;padding:30px;color:var(--muted);
   border-top:1px solid var(--line);font-size:.9rem
 }
-.reveal{opacity:0;transform:translateY(24px);transition:.7s}
-.reveal.show{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(24px);transition:.7s}
+.js .reveal.show{opacity:1;transform:none}
 
 @media (prefers-reduced-motion:reduce){
-  .ring,.face,.globe::before{animation:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
 }
 
 /* =====================================================
@@ -207,14 +205,6 @@ nav a.active{color:var(--accent)}
 .card-links a{font-size:.9rem;font-weight:600;color:var(--accent)}
 .card-links a:hover{text-decoration:underline}
 
-/* Formação */
-.sub{font-size:1.2rem;margin:34px 0 14px}
-.timeline{list-style:none;border-left:2px solid var(--line);padding-left:22px;display:grid;gap:16px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-29px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
-.timeline strong{display:block}
-.timeline span{color:var(--muted);font-size:.9rem}
-
 /* Contato */
 .form{max-width:520px;margin:24px auto;display:grid;gap:12px;text-align:left}
 .form input,.form textarea{width:100%;padding:12px 16px;background:var(--card);border:1px solid var(--line);
@@ -243,9 +233,6 @@ nav a.active{color:var(--accent)}
 .card-top{justify-content:center;align-items:center}
 
 
-/* Linha do tempo centralizada */
-.timeline{border-left:0;padding-left:0;justify-items:center;text-align:center}
-.timeline li::before{display:none}
 
 /* =====================================================
    TEMÁTICA ROXA E PRETA
@@ -256,7 +243,7 @@ body{background:
   var(--bg)}
 ::selection{background:var(--accent);color:#fff}
 html{scrollbar-color:var(--accent) var(--bg)}
-.header{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.header{background:var(--bg);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .title::after{content:"";display:block;width:48px;height:3px;border-radius:3px;margin:10px auto 0;
   background:linear-gradient(90deg,var(--accent),#c4b5fd)}
 .btn.primary{box-shadow:0 0 24px rgba(139,92,246,.45)}
@@ -268,12 +255,10 @@ html{scrollbar-color:var(--accent) var(--bg)}
 footer{background:rgba(139,92,246,.04)}
 
 /* ---------- Logos, globo sem borda e fundo único ---------- */
-.header{padding-top:12px;padding-bottom:12px}
 .logo{display:flex;align-items:center}
 .logo img{display:block;height:46px;width:auto}
 .globe img{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;
   border-radius:20px;filter:drop-shadow(0 0 10px rgba(196,181,253,.7))}
-.hub{overflow:visible;border:0;border-radius:0;background:none;margin-bottom:40px}
 @media (max-width:560px){.logo img{height:38px}}
 
 /* =====================================================
@@ -288,22 +273,20 @@ footer{background:rgba(139,92,246,.04)}
 .feat-media{position:relative;z-index:1;min-height:260px;border-radius:14px;overflow:hidden;
   display:grid;place-items:center;font-size:3.4rem;
   background:linear-gradient(135deg,#3b0f5c,#2a0a3d);box-shadow:0 0 50px rgba(124,58,237,.25)}
-.feat-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .feat-text{position:relative;z-index:2;text-align:left}
 .feat-left .feat-text{text-align:right}
 .feat-label{display:block;color:var(--accent);font-size:.85rem;font-weight:600;letter-spacing:.5px}
 .feat-title{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15;margin:2px 0 24px;
-  color:color-mix(in srgb,var(--accent) 40%,var(--fg))}
+  color:var(--accent);color:color-mix(in srgb,var(--accent) 40%,var(--fg))}
 .feat-card{padding:30px 28px;text-align:left;border-radius:14px;border:1px solid rgba(167,139,250,.16);
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(0,0,0,.25)}
 .feat-right .feat-card{margin-right:-70px;
+  background:var(--card);
   background:linear-gradient(90deg,color-mix(in srgb,var(--card) 88%,transparent),rgba(139,92,246,.28))}
 .feat-left .feat-card{margin-left:-70px;
+  background:var(--card);
   background:linear-gradient(270deg,color-mix(in srgb,var(--card) 88%,transparent),rgba(139,92,246,.28))}
 .feat-card p{margin:0;max-width:none;color:var(--fg)}
-.feat-text .chips{margin-top:22px;padding:0 20px}
-.feat-right .chips{justify-content:flex-start}
-.feat-left .chips{justify-content:flex-end}
 .courses{list-style:none;display:grid;gap:14px}
 .courses strong{display:block;font-size:.98rem}
 .courses span{display:block;color:var(--muted);font-size:.85rem}
@@ -315,13 +298,12 @@ footer{background:rgba(139,92,246,.04)}
   .feat-media{min-height:200px}
   .feat-text,.feat-left .feat-text{text-align:center}
   .feat-right .feat-card,.feat-left .feat-card{margin:0}
-  .feat-right .chips,.feat-left .chips{justify-content:center}
 }
 
 /* =====================================================
    LEIA MAIS + POPUP
    ===================================================== */
-.projects .card .desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.projects .card .desc{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .read-more{align-self:center;margin:2px 0 6px;padding:0;background:none;border:0;cursor:pointer;
   color:var(--accent);font:inherit;font-weight:600}
 .read-more::after{content:" →"}
@@ -354,3 +336,12 @@ body.no-scroll{overflow:hidden}
 @media (max-width:820px){
   .feat-right .feat-media,.feat-left .feat-media{padding:24px 20px}
 }
+
+/* =====================================================
+   AJUSTES DA REVISÃO
+   ===================================================== */
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* Popup: título e selo lado a lado, inclusive no celular */
+.modal-box .card-top{flex-direction:row;align-items:center;justify-content:space-between}
+/* Tema claro: a logo tem texto branco, então ganha um fundo escuro */
+:root[data-theme="light"] .logo{background:#0d0720;border-radius:12px;padding:3px 10px}

@@ -9,8 +9,14 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="José Miguel Ventura | Desenvolvedor Full Stack Iniciante">
   <meta property="og:description" content="Conheça meus projetos, habilidades e formas de contato.">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://leugim461.github.io/Portfolio/">
+  <meta property="og:image" content="https://leugim461.github.io/Portfolio/logos/logo-icon.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://leugim461.github.io/Portfolio/">
   <link rel="icon" type="image/png" href="logos/logo-icon.png">
   <link rel="apple-touch-icon" href="logos/logo-icon.png">
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -31,7 +37,7 @@
         <a href="#contato">Contato</a>
       </nav>
       <button class="icon-btn" id="themeBtn" aria-label="Alternar tema">🌙</button>
-      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">☰</button>
     </div>
   </header>
 
@@ -73,7 +79,7 @@
           <div class="card-top"><h4>MyGameList</h4><span class="badge">Em desenvolvimento</span></div>
           <p class="meta">Projeto individual</p>
           <p class="desc">Site para organizar e acompanhar jogos: o usuário monta sua própria lista do que já jogou, está jogando ou quer jogar.</p>
-          <button class="read-more" type="button">Leia mais</button>
+          <button class="read-more" type="button" aria-label="Leia mais sobre MyGameList">Leia mais</button>
           <div class="detail" hidden><p>Site para organizar e acompanhar jogos: o usuário monta sua própria lista do que já jogou, está jogando ou quer jogar.</p><p>O projeto ainda não foi finalizado e é onde eu pratico o que aprendo, usando HTML, CSS, JavaScript e Python.</p></div>
           <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li></ul>
           <div class="card-links">
@@ -87,7 +93,7 @@
           <div class="card-top"><h4>Lista de Tarefas</h4><span class="badge soft">Planejado</span></div>
           <p class="meta">Projeto individual</p>
           <p class="desc">App simples para adicionar, concluir e remover tarefas.</p>
-          <button class="read-more" type="button">Leia mais</button>
+          <button class="read-more" type="button" aria-label="Leia mais sobre Lista de Tarefas">Leia mais</button>
           <div class="detail" hidden><p>App simples para adicionar, concluir e remover tarefas, salvando os dados no navegador.</p><p>Projeto planejado, ainda não iniciado.</p></div>
           <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
         </article>
@@ -97,7 +103,7 @@
           <div class="card-top"><h4>Conversor de Moedas</h4><span class="badge soft">Planejado</span></div>
           <p class="meta">Projeto individual</p>
           <p class="desc">Conversor que consulta uma API de cotações entre moedas.</p>
-          <button class="read-more" type="button">Leia mais</button>
+          <button class="read-more" type="button" aria-label="Leia mais sobre Conversor de Moedas">Leia mais</button>
           <div class="detail" hidden><p>Conversor que consulta uma API de cotações e mostra o valor atualizado entre moedas.</p><p>Projeto planejado, ainda não iniciado.</p></div>
           <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
         </article>
@@ -183,9 +189,10 @@
 
       <!-- Crie um formulário grátis em formspree.io e troque SEU_ID -->
       <form class="form" id="contactForm" action="https://formspree.io/f/SEU_ID" method="POST">
-        <input type="text" name="nome" placeholder="Seu nome" required>
-        <input type="email" name="email" placeholder="Seu e-mail" required>
-        <textarea name="mensagem" placeholder="Sua mensagem" required></textarea>
+        <input type="text" name="nome" placeholder="Seu nome" aria-label="Seu nome" autocomplete="name" required>
+        <input type="email" name="email" placeholder="Seu e-mail" aria-label="Seu e-mail" autocomplete="email" required>
+        <textarea name="mensagem" placeholder="Sua mensagem" aria-label="Sua mensagem" required></textarea>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
         <button type="submit" class="btn primary">Enviar mensagem</button>
         <p id="formMsg" role="status"></p>
       </form>
