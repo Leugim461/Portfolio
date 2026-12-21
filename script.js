@@ -79,3 +79,33 @@ form.addEventListener('submit', async e => {
     msg.textContent = 'Não foi possível enviar. Tente pelo e-mail ou pelo WhatsApp.';
   }
 });
+
+/* Popup "Leia mais" dos projetos */
+const modal = document.getElementById('modal');
+const modalBody = document.getElementById('modalBody');
+const modalClose = document.getElementById('modalClose');
+let lastFocus = null;
+function openModal(card) {
+  lastFocus = document.activeElement;
+  modalBody.replaceChildren();
+  ['.thumb', '.card-top', '.meta', '.detail', '.chips', '.card-links'].forEach(sel => {
+    const el = card.querySelector(sel);
+    if (!el) return;
+    const copy = el.cloneNode(true);
+    copy.removeAttribute('hidden');
+    modalBody.appendChild(copy);
+  });
+  modal.hidden = false;
+  document.body.classList.add('no-scroll');
+  modalClose.focus();
+}
+function closeModal() {
+  modal.hidden = true;
+  document.body.classList.remove('no-scroll');
+  if (lastFocus) lastFocus.focus();
+}
+document.querySelectorAll('.read-more').forEach(btn =>
+  btn.addEventListener('click', () => openModal(btn.closest('.card'))));
+modalClose.addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });

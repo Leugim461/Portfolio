@@ -4,12 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>José Miguel Ventura | Desenvolvedor Full Stack Iniciante</title>
-  <meta name="theme-color" content="#07040f">
+  <meta name="theme-color" content="#0d0720">
   <meta name="description" content="Portfólio de José Miguel Ventura, desenvolvedor Full Stack iniciante.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="José Miguel Ventura | Desenvolvedor Full Stack Iniciante">
   <meta property="og:description" content="Conheça meus projetos, habilidades e formas de contato.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>💻</text></svg>">
+  <link rel="icon" type="image/png" href="logos/logo-icon.png">
+  <link rel="apple-touch-icon" href="logos/logo-icon.png"><text y=%27.9em%27 font-size=%2790%27>💻</text></svg>">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,7 +21,7 @@
   </svg>
 
   <header class="header">
-    <a href="#inicio" class="logo">José Miguel<span>.</span></a>
+    <a href="#inicio" class="logo"><img src="logos/logo.png" alt="José Miguel - Desenvolvedor Full Stack"></a>
     <div class="header-right">
       <nav id="nav">
         <a href="#sobre">Sobre</a>
@@ -68,44 +69,35 @@
       <div class="projects">
 
         <article class="card">
-          <!-- Print em images/mygamelist.png. Sem a imagem, aparece o ícone -->
           <div class="thumb">🎮<img src="images/mygamelist.png" alt="Print do MyGameList" onerror="this.remove()"></div>
-          <div class="card-top">
-            <h4>MyGameList</h4>
-            <span class="badge">Em desenvolvimento</span>
-          </div>
+          <div class="card-top"><h4>MyGameList</h4><span class="badge">Em desenvolvimento</span></div>
           <p class="meta">Projeto individual</p>
-          <p>Site para organizar e acompanhar jogos: o usuário monta sua própria lista do que já jogou, está jogando ou quer jogar. O projeto ainda não foi finalizado e é onde eu pratico o que aprendo.</p>
+          <button class="read-more" type="button">Leia mais</button>
+          <div class="detail" hidden><p>Site para organizar e acompanhar jogos: o usuário monta sua própria lista do que já jogou, está jogando ou quer jogar.</p><p>O projeto ainda não foi finalizado e é onde eu pratico o que aprendo, usando HTML, CSS, JavaScript e Python.</p></div>
           <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li></ul>
           <div class="card-links">
             <a href="https://github.com/josemiguelventurape-glitch/MyGameList" target="_blank" rel="noopener noreferrer">Ver código</a>
             <!-- Quando publicar: <a href="LINK" target="_blank" rel="noopener noreferrer">Ver online</a> -->
           </div>
         </article>
-
         <!-- EXEMPLO: troque título, texto e links quando fizer o projeto -->
         <article class="card">
           <div class="thumb">✅</div>
-          <div class="card-top">
-            <h4>Lista de Tarefas</h4>
-            <span class="badge soft">Planejado</span>
-          </div>
+          <div class="card-top"><h4>Lista de Tarefas</h4><span class="badge soft">Planejado</span></div>
           <p class="meta">Projeto individual</p>
-          <p>App simples para adicionar, concluir e remover tarefas, salvando os dados no navegador.</p>
+          <button class="read-more" type="button">Leia mais</button>
+          <div class="detail" hidden><p>App simples para adicionar, concluir e remover tarefas, salvando os dados no navegador.</p><p>Projeto planejado, ainda não iniciado.</p></div>
           <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
         </article>
 
         <article class="card">
           <div class="thumb">💱</div>
-          <div class="card-top">
-            <h4>Conversor de Moedas</h4>
-            <span class="badge soft">Planejado</span>
-          </div>
+          <div class="card-top"><h4>Conversor de Moedas</h4><span class="badge soft">Planejado</span></div>
           <p class="meta">Projeto individual</p>
-          <p>Conversor que consulta uma API de cotações e mostra o valor atualizado entre moedas.</p>
+          <button class="read-more" type="button">Leia mais</button>
+          <div class="detail" hidden><p>Conversor que consulta uma API de cotações e mostra o valor atualizado entre moedas.</p><p>Projeto planejado, ainda não iniciado.</p></div>
           <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
         </article>
-
       </div>
     </section>
 
@@ -123,7 +115,7 @@
         <span class="tech" style="left:385px" data-name="CSS" title="CSS"><img src="images/CSS.png" alt="CSS"></span>
         <span class="tech" style="left:495px" data-name="JavaScript" title="JavaScript"><img src="images/JavaScript.png" alt="JavaScript"></span>
           <div class="orbit-scene" aria-hidden="true">
-            <div class="globe"></div>
+            <div class="globe"><img src="logos/logo-icon.png" alt=""></div>
           <div class="tilt" style="--tilt:76deg; --rot:0deg">
             <div class="ring" style="--size:640px; --r:320px; --dur:22s; --c:rgba(75,139,190,.35)">
               <div class="planet"><div class="face"><img src="images/Python.png" alt=""></div></div>
@@ -150,16 +142,36 @@
     </section>
 
     <section id="formacao" class="section reveal">
-      <h3 class="title">Estou aprendendo</h3>
-      <p>Próximos passos da minha evolução como desenvolvedor:</p>
-      <ul class="chips"><li>Git e GitHub</li><li>SQL</li><li>React</li><li>Node.js</li><li>Flask</li></ul>
 
-      <h3 class="sub">Cursos e certificados</h3>
-      <ul class="timeline">
-        <li><strong>Programador Full Stack</strong><span>Senac · Em andamento</span></li>
-        <li><strong>Técnico de Edificação</strong><span>Grau Técnico</span></li>
-        <li><strong>Assistente Administrativo</strong><span>Fé e Alegria</span></li>
-      </ul>
+      <!-- Bloco 1: texto à esquerda, imagem à direita -->
+      <div class="feat feat-right">
+        <div class="feat-text">
+          <span class="feat-label">Formação</span>
+          <h3 class="feat-title">Cursos e Certificados</h3>
+          <div class="feat-card">
+            <ul class="courses">
+              <li><strong>Programador Full Stack</strong><span>Senac PE · Em andamento</span></li>
+              <li><strong>Assistente Administrativo</strong><span>Fé e Alegria</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="feat-media">
+          <div class="feat-note"><strong>Sempre em formação</strong><span>Estudo e prática a cada dia para evoluir como desenvolvedor.</span></div>
+        </div>
+      </div>
+
+      <!-- Bloco 2: imagem à esquerda, texto à direita -->
+      <div class="feat feat-left">
+        <div class="feat-media">
+          <ul class="chips"><li>Git e GitHub</li><li>SQL</li><li>React</li><li>Node.js</li><li>Flask</li></ul>
+        </div>
+        <div class="feat-text">
+          <span class="feat-label">Em evolução</span>
+          <h3 class="feat-title">Estou Aprendendo</h3>
+          <div class="feat-card"><p>Próximos passos da minha evolução como desenvolvedor:</p></div>
+        </div>
+      </div>
+
     </section>
 
     <section id="contato" class="section reveal contact">
@@ -184,6 +196,13 @@
 
   <footer>© <span id="ano"></span> José Miguel Ventura. Todos os direitos reservados.</footer>
   <button class="to-top" id="toTop" aria-label="Voltar ao topo">↑</button>
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-label="Detalhes do projeto">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Fechar">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
